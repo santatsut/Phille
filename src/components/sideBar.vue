@@ -1,90 +1,83 @@
-<script setup>
-
-</script>
-
 <template>
-    <div id="mainRectangle">
-        <div id="topRectangle">
-            <div id="profileImg"></div>
-            <div id="lowerRectangle">
-                <ul id="routes">
-                    <li class="tabs">Home</li>
-                    <li class="tabs">Work</li>
-                    <li class="tabs">Contact</li>
-                </ul>
-            </div>
-        </div>
-    </div>
+  <header class="site-header">
+    <nav class="navigation" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="Phille, home">PHILLE<span>.</span></a>
+      <div class="nav-links">
+        <a href="#work">Projects</a>
+        <a href="#experience">Experience</a>
+        <a class="nav-contact" href="#contact">Let’s talk <span aria-hidden="true">↗</span></a>
+      </div>
+    </nav>
+  </header>
 </template>
 
-<style>
-
-#mainRectangle {
-    display: flex;
-    position: relative;
-    flex-direction: column;
-    background-color: #000000;
-    width: 300px;
-    height: 100vh;
-    align-items: center;
-    border-top-right-radius: 15px;
-    border-bottom-right-radius: 15px;
-    box-shadow: 10px 0px 20px rgba(0, 0, 0, 0.8);
+<style scoped>
+.site-header {
+  position: sticky;
+  z-index: 10;
+  top: 0;
+  border-bottom: 1px solid rgba(220, 225, 219, 0.8);
+  background: rgba(247, 248, 245, 0.9);
+  backdrop-filter: blur(16px);
 }
 
-#topRectangle {
-    display: flex;
-    position: inherit;
-    height: 50%;
-    flex-direction: column;
-    justify-content: space-around;
+.navigation {
+  width: min(100% - 48px, 1120px);
+  height: 74px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 }
 
-#profileImg {
-    display: flex;
-    position: inherit;
-    background-color: #F0F0F0;
-    width: 150px;
-    height: 150px;
-    border-radius: 50%;
-    margin: 50px;
-    background-image: url('./images/profilePic.png');
-    background-size: cover;
-    background-repeat: no-repeat;
-    background-position: center;
-
+.brand {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
 }
 
-
-#lowerRectangle {
-    display: flex;
-    position: relative;
-    width: 100%;
-    left: 20%;
-    flex: 1;
+.brand span {
+  color: var(--accent);
 }
 
-#routes {
-    display: flex;
-    flex-direction: column;
-    position: inherit;
-    color: var(--color-text);
-    text-decoration: none;
-    list-style: none;
-    text-align: left;
-    justify-content: space-around;
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: clamp(20px, 4vw, 48px);
+  color: var(--muted);
+  font-size: 0.88rem;
+  font-weight: 600;
 }
 
-.tabs {
-    display: flex;
-    position: relative;
-    text-align: left;
-    cursor:pointer;
+.nav-links a {
+  transition: color 180ms ease;
 }
 
-ul {
-    padding: 0;
-    margin: 0;
+.nav-links a:hover {
+  color: var(--ink);
+}
 
+.nav-links .nav-contact {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--accent-dark);
+}
+
+@media (max-width: 600px) {
+  .navigation {
+    width: min(100% - 36px, 1120px);
+    height: 66px;
+  }
+
+  .nav-links {
+    gap: clamp(12px, 4vw, 20px);
+    font-size: 0.76rem;
+  }
+
+  .nav-links a:nth-child(2) {
+    display: none;
+  }
 }
 </style>

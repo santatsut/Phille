@@ -1,45 +1,76 @@
 <script setup>
-import { RouterLink, RouterView } from 'vue-router'
-import sideBar from './components/sideBar.vue'
-import HomeView from './views/HomeView.vue';
-import templateComponent from './components/templateComponent.vue';
-import Experience from './components/Experience.vue';
 import Contact from './components/contact.vue'
-
+import Experience from './components/experience.vue'
+import SideBar from './components/sideBar.vue'
+import Projects from './components/templateComponent.vue'
+import HomeView from './views/HomeView.vue'
 </script>
 
 <template>
-  <div id="main">
-    <sideBar />
+  <SideBar />
+  <main>
     <HomeView />
-  </div>
-  <templateComponent class="template-component" />
-  <Experience />  
-  <Contact v-bind="isCommenting"/>
+    <Projects />
+    <Experience />
+    <Contact />
+  </main>
+  <footer class="site-footer">
+    <a class="footer-mark" href="#home">Phille<span>.</span></a>
+    <p>Designed and built with care.</p>
+    <a href="#home">Back to top ↑</a>
+  </footer>
 </template>
 
-<style scoped>
+<style>
+main {
+  width: min(100% - 48px, 1120px);
+  margin: 0 auto;
+}
 
-#main {
+.site-footer {
+  width: min(100% - 48px, 1120px);
+  margin: 0 auto;
+  padding: 28px 0 36px;
+  border-top: 1px solid var(--line);
   display: flex;
-  flex-direction: row;
-  width: 100%;  
+  align-items: center;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 0.8rem;
 }
 
-#main::before {
-  content: "";
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: -1;
-
-  display: block;
-  width: 100%;
-  height: 100%;
-  background-image: url('./components/images/Background.png');
-  background-size: cover;
-  background-repeat: no-repeat;
-  background-position: center;
+.site-footer p {
+  margin: 0;
 }
 
+.footer-mark {
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 750;
+}
+
+.footer-mark span {
+  color: var(--accent);
+}
+
+.site-footer a:last-child {
+  color: var(--ink);
+}
+
+@media (max-width: 600px) {
+  main,
+  .site-footer {
+    width: min(100% - 36px, 1120px);
+  }
+
+  .site-footer {
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .site-footer p {
+    order: 1;
+    width: 100%;
+  }
+}
 </style>

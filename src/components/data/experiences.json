@@ -1,35 +1,11 @@
 [
     {
         "id": 1,
-        "company": "Tech Solutions Inc.",
-        "role": "Frontend Developer",
-        "year": "2020 - Present",
+        "company": "StudyBuddy AB",
+        "role": "Tutor",
+        "year": "2026 - Present",
         "details": [
-            "Developed and maintained the company website using React and Redux.",
-            "Collaborated with designers to implement responsive UI/UX designs.",
-            "Optimized web applications for maximum speed and scalability."
-        ]
-    },
-    {
-        "id": 2,
-        "company": "Web Creators LLC",
-        "role": "Junior Web Developer",
-        "year": "Jun 2018 - Dec 2019",
-        "details": [
-            "Assisted in the development of client websites using HTML, CSS, and JavaScript.",
-            "Participated in code reviews and team meetings to improve coding standards.",
-            "Maintained documentation for web development projects."
-        ]
-    },
-    {
-        "id": 3,
-        "company": "Design Studio",
-        "role": "Intern",
-        "year": "Jan 2018 - May 2018",
-        "details": [
-            "Supported the design team with creating mockups and prototypes.",
-            "Conducted research on web design trends and best practices.",
-            "Helped in testing and debugging web applications."
+            "Providing personalized tutoring sessions in various subjects, focusing on enhancing students' understanding and academic performance."
         ]
     }
 ]
